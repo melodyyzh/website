@@ -1,0 +1,11 @@
+# Internal design notes and open questions (not for the public repo)
+PLAN.md
+private/
+
+# Local noise
+Thumbs.db
+.DS_Store
+desktop.ini
+*.log
+.vscode/
+.idea/

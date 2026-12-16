@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Not found · Melody Yiyuan Zhang</title>
+    <style>
+      html,body{margin:0;height:100%;background:#090b10;color:#eeece6;font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+      main{min-height:100%;display:grid;place-content:center;gap:8px;padding:24px;text-align:center}
+      h1{font:400 clamp(40px,8vw,72px)/1 "Iowan Old Style","Times New Roman",serif;margin:0}
+      p{color:#9aa3af;margin:0 0 16px}
+      a{color:#7fdbea}
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Out of the lattice.</h1>
+      <p>This page drifted away. The rest of the site is still assembled.</p>
+      <a id="home" href="./">Back to the homepage</a>
+    </main>
+    <script>
+      // Find the site's home. On a GitHub Pages project site (user.github.io/repo/) the home is
+      // /repo/; on a root site or custom domain it is /. Probe for this site's content.js to tell.
+      (function () {
+        var link = document.getElementById("home");
+        link.href = "/";
+        var seg = location.pathname.split("/").filter(Boolean)[0];
+        if (!seg || !window.fetch) return;
+        fetch("/" + seg + "/content.js", { method: "HEAD" })
+          .then(function (r) { if (r.ok) link.href = "/" + seg + "/"; })
+          .catch(function () {});
+      })();
+    </script>
+  </body>
+</html>
