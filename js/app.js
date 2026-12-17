@@ -16,6 +16,9 @@ import {
   scrollSample,
   accentAt,
   hideSceneAfter,
+  STRENGTH_RAMP,
+  strengthAt,
+  strengthColor,
 } from "./story.js";
 
 const C = content;
@@ -109,6 +112,15 @@ function controlHtml(c) {
       <div class="dial-scale dial-ticks" aria-hidden="true">${ticks.join("")}</div>
       <p class="dial-legend" aria-hidden="true"><span class="is-trained">${esc(c.trainedKey)}</span><span class="is-held">${esc(c.heldKey)}</span></p>
       <p class="dial-status" id="ctl-alpha-status" aria-live="off"></p>
+      ${
+        c.strength
+          ? `<div class="strength">
+        <p class="strength-label">${esc(c.strength.label)}</p>
+        <div class="strength-bar" style="background: linear-gradient(90deg, ${STRENGTH_RAMP.join(", ")})" aria-hidden="true"><i class="strength-mark" id="ctl-alpha-mark"></i></div>
+        <div class="dial-scale" aria-hidden="true"><span>${esc(c.strength.low)}</span><span>${esc(c.strength.high)}</span></div>
+      </div>`
+          : ""
+      }
     </div>`;
   }
   return `
@@ -487,6 +499,11 @@ function setAlphaUI(alpha) {
   c.input.value = String(a);
   c.input.style.setProperty("--fill", `${((a - ALPHA_MIN) / (ALPHA_MAX - ALPHA_MIN)) * 100}%`);
   c.readout.textContent = `α = ${a.toFixed(1)}`;
+  if (c.mark) {
+    const s = strengthAt(a);
+    c.mark.style.left = `${s * 100}%`;
+    c.mark.style.background = strengthColor(s);
+  }
   c.input.setAttribute("aria-valuetext", `${a.toFixed(1)} beads per chain`);
   const whole = Math.round(a);
   const onTick = Math.abs(a - whole) < 0.05;
@@ -586,7 +603,7 @@ function setupControls() {
     const input = $(`#ctl-${kind}`);
     if (!input) continue;
     const cfg = C.chapters.find((c) => c.control?.kind === kind).control;
-    const c = (ctl[kind] = { input, cfg, readout: $(`#ctl-${kind}-readout`), status: $(`#ctl-${kind}-status`) });
+    const c = (ctl[kind] = { input, cfg, readout: $(`#ctl-${kind}-readout`), status: $(`#ctl-${kind}-status`), mark: $(`#ctl-${kind}-mark`) });
     input.addEventListener("input", () => {
       c.status.setAttribute("aria-live", "polite"); // announce only once the visitor is using it
       const v = Number(input.value);

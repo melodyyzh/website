@@ -21,7 +21,7 @@ export default {
   site: {
     title: "Melody Yiyuan Zhang",
     description:
-      "Melody Yiyuan Zhang: Ph.D. candidate at the University of Michigan building fast machine-learned interaction models for nanoparticle self-assembly and inverse design.",
+      "Melody Yiyuan Zhang: Ph.D. in Chemical Engineering and Scientific Computing from the University of Michigan, building fast machine-learned interaction models for nanoparticle self-assembly and inverse design.",
   },
 
   // Top navigation. `id` must match a section id below; order is the order shown.
@@ -35,7 +35,7 @@ export default {
 
   // First screen.
   hero: {
-    eyebrow: "Ph.D. Candidate · Chemical Engineering & Scientific Computing · University of Michigan",
+    eyebrow: "Ph.D. · Chemical Engineering & Scientific Computing · University of Michigan",
     nameLines: ["Melody", "Yiyuan Zhang"],
     statement:
       "I build fast, physics-informed machine-learned models of how nanoparticles interact, then give them the inputs designers care about: polymer length, orientation, and shape.",
@@ -48,7 +48,7 @@ export default {
     {
       id: "coarse-grain",
       label: "Coarse-graining",
-      title: "Three hundred chains, one particle.",
+      title: "Accurate coarse-grained polymer-grafted nanoparticles.",
       body:
         "A polymer-grafted nanoparticle is a 4.7 nm core carrying 300 polymer chains. Simulating every bead is faithful, and far too slow for design. I collapse each particle into a single site and fit its interactions with ChIMES, a machine-learned model that is linear in its coefficients and keeps the three-body effects that pairwise models miss.",
       figures: [
@@ -61,7 +61,7 @@ export default {
       label: "Design dimension",
       title: "Make polymer length an input.",
       body:
-        "Inverse design needs a knob a chemist can turn. X-ChIMES adds polymer length α as one more dimension of the model, so a single fit describes the interaction W(r, α) across chain lengths, including lengths it never saw in training. Slide α: shells thicken, the particles spread apart, and three-body repulsion grows.",
+        "Inverse design needs a knob a chemist can turn. X-ChIMES adds polymer length α as one more dimension of the model, so a single fit describes the interaction W(r, α) across chain lengths, including lengths it never saw in training. Slide α: shells thicken, the particles spread apart, and the interactions strengthen. Both the two-body attraction and the three-body repulsion grow, so the shells deepen to gold.",
       figures: [
         { value: "0.996", label: "R² at polymer lengths held out of training (two-body)", src: "JCTC 2025" },
         { value: "~10×", label: "less simulation time for training data than umbrella sampling, with co-first author S.-K. A. Lee", src: "JCTC 2025" },
@@ -77,6 +77,8 @@ export default {
         trainedText: "α = {a} is one of the four training lengths.",
         heldText: "α = {a} was held out of training, yet the model predicts it (two-body R² 0.996).",
         betweenText: "Between training lengths the model varies smoothly: α is an input, not a lookup table.",
+        // Colour bar under the slider; the shells in the scene use the same colours (js/story.js → STRENGTH_RAMP).
+        strength: { label: "Shell color · interaction strength", low: "Weaker", high: "Stronger" },
       },
     },
     {
@@ -166,16 +168,16 @@ export default {
   person: {
     name: "Melody Yiyuan Zhang",
     firstName: "Melody",
-    role: "Ph.D. Candidate, Chemical Engineering & Scientific Computing",
+    role: "Ph.D., Chemical Engineering & Scientific Computing",
     affiliation: "University of Michigan, Ann Arbor",
     advisors: [
       { name: "Prof. Rebecca K. Lindsey", url: "https://lindseylab.engin.umich.edu/" },
       { name: "Prof. Sharon C. Glotzer", url: "https://glotzerlab.engin.umich.edu/home/" },
     ],
-    graduation: "Ph.D. expected December 2026",
+    graduation: "Ph.D. December 2026",
     headshot: "assets/img/headshot.jpg",
     bio: [
-      "I'm a Ph.D. candidate in Chemical Engineering and Scientific Computing at the University of Michigan, co-advised by Prof. Rebecca K. Lindsey and Prof. Sharon C. Glotzer.",
+      "I completed my Ph.D. in Chemical Engineering and Scientific Computing at the University of Michigan, co-advised by Prof. Rebecca K. Lindsey and Prof. Sharon C. Glotzer.",
       "My thesis builds single-site machine-learned interaction models that are fast enough for the inverse design of nanoparticle self-assembly, then extends them with new inputs: a design attribute (polymer length), then particle orientation and shape.",
       "In 2026 I interned on Micron Technology's Advanced Modeling & AI Solutions team, building AI-enabled materials-search and modeling workflows. I also write Materials News for MRS Bulletin.",
     ],
@@ -387,7 +389,7 @@ export default {
   ],
 
   education: [
-    { degree: "Ph.D., Chemical Engineering and Scientific Computing", school: "University of Michigan", dates: "Expected Dec 2026" },
+    { degree: "Ph.D., Chemical Engineering and Scientific Computing", school: "University of Michigan", dates: "Dec 2026" },
     { degree: "B.S., Chemical Engineering", school: "Purdue University", dates: "May 2022" },
   ],
 

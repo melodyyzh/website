@@ -17,6 +17,22 @@ export const CHAPTER_IDS = ["coarse-grain", "design", "inverse-design", "shape",
 export const ALPHA_MIN = 3;
 export const ALPHA_MAX = 8;
 
+// Chapter 2 colour scale for interaction strength (schematic): pale = weaker, deep gold = stronger.
+// Longer chains strengthen both the two-body attraction and the three-body repulsion, so one
+// magnitude scale is enough. The page's colour bar and the scene's shells both read from here.
+export const STRENGTH_RAMP = ["#FBF0DA", "#F8D9A0", "#F5B567", "#E08E2E", "#B5651A"];
+export const strengthAt = (alpha) => Math.min(1, Math.max(0, (alpha - ALPHA_MIN) / (ALPHA_MAX - ALPHA_MIN)));
+export function strengthColor(t) {
+  const n = STRENGTH_RAMP.length - 1;
+  const x = Math.min(1, Math.max(0, t)) * n;
+  const i = Math.min(n - 1, Math.floor(x));
+  const f = x - i;
+  const a = parseInt(STRENGTH_RAMP[i].slice(1), 16);
+  const b = parseInt(STRENGTH_RAMP[i + 1].slice(1), 16);
+  const ch = (s) => Math.round(((a >> s) & 255) + (((b >> s) & 255) - ((a >> s) & 255)) * f);
+  return `rgb(${ch(16)}, ${ch(8)}, ${ch(0)})`;
+}
+
 // Live state. app.js writes it, scene.js reads it.
 export const story = {
   progress: 0, // 0..7, whole numbers during holds

@@ -683,6 +683,38 @@ html.no-webgl body {
 .dial.is-match .dial-status {
   color: var(--bone);
 }
+/* Interaction-strength colour bar (chapter 2). It matches the shell colour in the scene. */
+.strength {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+}
+.strength-label {
+  margin: 0 0 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.strength-bar {
+  position: relative;
+  height: 8px;
+  margin-bottom: 8px;
+  border-radius: 4px;
+}
+.strength-mark {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--bone);
+  background: #fbf0da;
+  box-shadow: 0 0 0 3px rgb(9 11 16 / 0.6);
+  transform: translate(-50%, -50%);
+}
 
 /* Training-data steps: the scene's current step is lit, the other dimmed. */
 .steps {

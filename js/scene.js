@@ -11,7 +11,7 @@
 // beads, and a point cloud the training configurations. No post-processing.
 import * as THREE from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
-import { story, ACCENTS, KEYFRAMES, K, ALPHA_MIN, clamp, smooth } from "./story.js";
+import { story, ACCENTS, KEYFRAMES, K, ALPHA_MIN, clamp, smooth, strengthAt, strengthColor } from "./story.js";
 
 const VOID = 0x090b10;
 const Y = new THREE.Vector3(0, 1, 0);
@@ -608,7 +608,7 @@ export function startScene(canvas) {
         const a = Math.PI / 2 + (i * 2 * Math.PI) / 3;
         o.p.set(Math.cos(a) * rc, Math.sin(a) * rc + bob, 0);
         o.s.setScalar(1);
-        o.glow = 0.7;
+        o.glow = 0.6 + 0.4 * strengthAt(c.alpha);
         o.shell = shellR(c.alpha);
       } else {
         farGas(o, g, c, 0.5);
@@ -666,6 +666,7 @@ export function startScene(canvas) {
   const shellS = new THREE.Vector3();
   const camPos = new THREE.Vector3(), camLook = new THREE.Vector3(), v1 = new THREE.Vector3(), v2 = new THREE.Vector3(), camUp = new THREE.Vector3();
   const accentColor = new THREE.Color(), cA = new THREE.Color(), cB = new THREE.Color();
+  const strengthTint = new THREE.Color();
   const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
   const ctx = { t: 0, still: false, alpha: ALPHA_MIN, collapse: 0 };
   const coreP = new THREE.Vector3();
@@ -841,6 +842,9 @@ export function startScene(canvas) {
     material.emissive.copy(accentColor).multiplyScalar(0.07);
     ghostMat.color.copy(accentColor);
     shellMat.uniforms.uColor.value.copy(accentColor);
+    // Chapter 2: shells take the interaction-strength colour (matches the colour bar on the page).
+    const designW = weight(K.design);
+    if (designW > 0.001) shellMat.uniforms.uColor.value.lerp(strengthTint.setStyle(strengthColor(strengthAt(alpha))), designW);
 
     const waferW = weight(K.applied) + weight(K.dossier);
     discMat.opacity = 0.95 * smooth(waferW);
